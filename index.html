@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Manipulator</title>
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 10px ;
+            background-color: rgb(253, 250, 250);
+        }
+        .main-container{
+            border: 2px solid rgb(252, 252, 252);
+            border-radius: 15px;
+            height: 46%;
+            width: 50%;
+            padding: 10px ;
+            background-color: rgb(255, 178, 166);
+        }
+        h1{
+            font-size: 40px;
+            /* color: red; */
+        }
+        /* h2{
+            color: red;
+        } */
+        input{
+            width: 100%;
+            height: 40px;
+            border-radius: 10px;
+            border: none
+        }
+        .btn{
+            display: grid ;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        button{
+           background-color: rgb(0, 0, 0);
+           color: white;
+            padding: 15px 20px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: none;
+            
+        }
+
+        .highlight{
+    background-color: yellow;
+    color: red;
+    padding: 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>Interactive Text Manipulator</h1>
+        <input type="text" id="inputText" placeholder="Type something....">
+        <h2 id="output">Your text will appear here.</h2>
+        <div class="btn">
+        <button id="showBtn">Show Text</button>
+        <button id="clearBtn">Clear</button>
+        <button id="upperBtn">UpperCase</button>
+        <button id="highlightBtn">Toggle Highlight</button>
+        </div>
+    </div>
+
+    <script>
+        
+
+const input = document.getElementById("inputText");
+const output = document.getElementById("output");
+
+const showBtn = document.getElementById("showBtn");
+const clearBtn = document.getElementById("clearBtn");
+const upperBtn = document.getElementById("upperBtn");
+const highlightBtn = document.getElementById("highlightBtn");
+
+
+// Show Text
+showBtn.addEventListener("click", function () {
+
+    if(input.value.trim() === ""){
+        output.innerText = "Please enter some text!";
+    }
+    else{
+        output.innerText = input.value;
+    }
+
+});
+
+
+// Clear
+clearBtn.addEventListener("click", function () {
+
+    input.value = "";
+    output.innerText = "Your text will appear here.";
+
+});
+
+
+// UpperCase
+upperBtn.addEventListener("click", function () {
+
+    if(input.value.trim() === ""){
+        output.innerText = "Please enter some text!";
+    }
+    else{
+        output.innerText = input.value.toUpperCase();
+    }
+
+});
+
+
+// Toggle Highlight
+highlightBtn.addEventListener("click", function () {
+
+    output.classList.toggle("highlight");
+
+});
+
+</script>
+   
+</body>
+</html>
